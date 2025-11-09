@@ -1,0 +1,39 @@
+{
+  "cameras": [
+    {
+      "id": "camera1",
+      "name": "Front Door",
+      "rtspUrl": "rtsp://admin:password123@192.168.1.100:554/stream1",
+      "wsPort": 9999
+    },
+    {
+      "id": "camera2",
+      "name": "Back Yard",
+      "rtspUrl": "rtsp://admin:password123@192.168.1.101:554/stream1",
+      "wsPort": 9998
+    },
+    {
+      "id": "camera3",
+      "name": "Garage",
+      "rtspUrl": "rtsp://admin:password123@192.168.1.102:554/stream1",
+      "wsPort": 9997
+    },
+    {
+      "id": "camera4",
+      "name": "Living Room",
+      "rtspUrl": "rtsp://admin:password123@192.168.1.103:554/stream1",
+      "wsPort": 9996
+    }
+  ],
+  "server": {
+    "port": 3000,
+    "host": "0.0.0.0"
+  },
+  "ffmpeg": {
+    "options": {
+      "'-stats'": "",
+      "-r": 30,
+      "-q:v": 3
+    }
+  }
+}

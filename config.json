@@ -1,0 +1,39 @@
+{
+  "cameras": [
+    {
+      "id": "camera1",
+      "name": "Камера 1",
+      "rtspUrl": "rtsp://username:password@camera-ip:554/stream1",
+      "wsPort": 9999
+    },
+    {
+      "id": "camera2",
+      "name": "Камера 2",
+      "rtspUrl": "rtsp://username:password@camera-ip:554/stream2",
+      "wsPort": 9998
+    },
+    {
+      "id": "camera3",
+      "name": "Камера 3",
+      "rtspUrl": "rtsp://username:password@camera-ip:554/stream3",
+      "wsPort": 9997
+    },
+    {
+      "id": "camera4",
+      "name": "Камера 4",
+      "rtspUrl": "rtsp://username:password@camera-ip:554/stream4",
+      "wsPort": 9996
+    }
+  ],
+  "server": {
+    "port": 3000,
+    "host": "0.0.0.0"
+  },
+  "ffmpeg": {
+    "options": {
+      "'-stats": '',
+      "-r": 30,
+      "-q:v": 3
+    }
+  }
+}
