@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediaMTX Video Wall System</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-brand">
+            <h1>MediaMTX Video Wall</h1>
+        </div>
+        <ul class="nav-menu">
+            <li><a href="index.html" class="active">Видеостена</a></li>
+            <li><a href="pages/cameras.html">Камеры</a></li>
+            <li><a href="pages/recordings.html">Архив</a></li>
+            <li><a href="pages/settings.html">Настройки</a></li>
+        </ul>
+        <div class="nav-status">
+            <span id="status-indicator" class="status-dot"></span>
+            <span id="status-text">Подключение...</span>
+        </div>
+    </nav>
+
+    <main class="container">
+        <div class="toolbar">
+            <div class="toolbar-left">
+                <h2>Видеостена</h2>
+            </div>
+            <div class="toolbar-right">
+                <select id="grid-layout" class="control-select">
+                    <option value="1x1">1x1</option>
+                    <option value="2x2" selected>2x2</option>
+                    <option value="3x3">3x3</option>
+                    <option value="4x4">4x4</option>
+                </select>
+                <button id="fullscreen-btn" class="btn btn-secondary">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+                        <path d="M1.5 1a.5.5 0 0 0-.5.5v4a.5.5 0 0 1-1 0v-4A1.5 1.5 0 0 1 1.5 0h4a.5.5 0 0 1 0 1h-4zM10 .5a.5.5 0 0 1 .5-.5h4A1.5 1.5 0 0 1 16 1.5v4a.5.5 0 0 1-1 0v-4a.5.5 0 0 0-.5-.5h-4a.5.5 0 0 1-.5-.5zM.5 10a.5.5 0 0 1 .5.5v4a.5.5 0 0 0 .5.5h4a.5.5 0 0 1 0 1h-4A1.5 1.5 0 0 1 0 14.5v-4a.5.5 0 0 1 .5-.5zm15 0a.5.5 0 0 1 .5.5v4a1.5 1.5 0 0 1-1.5 1.5h-4a.5.5 0 0 1 0-1h4a.5.5 0 0 0 .5-.5v-4a.5.5 0 0 1 .5-.5z"/>
+                    </svg>
+                    Полноэкранный режим
+                </button>
+                <button id="refresh-btn" class="btn btn-primary">Обновить</button>
+            </div>
+        </div>
+
+        <div id="video-grid" class="video-grid grid-2x2">
+            <!-- Video streams will be loaded here -->
+        </div>
+
+        <div id="loading" class="loading">
+            <div class="spinner"></div>
+            <p>Загрузка камер...</p>
+        </div>
+
+        <div id="no-cameras" class="no-content" style="display: none;">
+            <svg width="64" height="64" viewBox="0 0 16 16" fill="currentColor">
+                <path d="M0 5a2 2 0 0 1 2-2h7.5a2 2 0 0 1 1.983 1.738l3.11-1.382A1 1 0 0 1 16 4.269v7.462a1 1 0 0 1-1.406.913l-3.111-1.382A2 2 0 0 1 9.5 13H2a2 2 0 0 1-2-2V5z"/>
+            </svg>
+            <h3>Камеры не найдены</h3>
+            <p>Добавьте камеры для начала просмотра</p>
+            <a href="pages/cameras.html" class="btn btn-primary">Добавить камеру</a>
+        </div>
+    </main>
+
+    <script src="js/config.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/videowall.js"></script>
+</body>
+</html>

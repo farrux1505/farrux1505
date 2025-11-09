@@ -1,0 +1,14 @@
+node_modules
+npm-debug.log
+.git
+.gitignore
+README.md
+.env
+.env.local
+recordings/*.mp4
+recordings/*.ts
+logs/*.log
+data/*.db
+*.swp
+*.swo
+.DS_Store

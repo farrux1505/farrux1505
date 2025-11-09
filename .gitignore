@@ -1,0 +1,43 @@
+# Node modules
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Recordings
+recordings/*.mp4
+recordings/*.ts
+!recordings/.gitkeep
+
+# Logs
+logs/*.log
+!logs/.gitkeep
+
+# Data
+data/*.db
+data/*.json
+!data/.gitkeep
+
+# Environment
+.env
+.env.local
+
+# MediaMTX
+mediamtx
+mediamtx.yml.backup
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Build
+dist/
+build/
+*.tgz

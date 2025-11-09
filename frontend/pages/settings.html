@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Настройки - MediaMTX</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-brand">
+            <h1>MediaMTX Video Wall</h1>
+        </div>
+        <ul class="nav-menu">
+            <li><a href="../index.html">Видеостена</a></li>
+            <li><a href="cameras.html">Камеры</a></li>
+            <li><a href="recordings.html">Архив</a></li>
+            <li><a href="settings.html" class="active">Настройки</a></li>
+        </ul>
+        <div class="nav-status">
+            <span id="status-indicator" class="status-dot"></span>
+            <span id="status-text">Подключение...</span>
+        </div>
+    </nav>
+
+    <main class="container">
+        <h2 style="margin-bottom: 1.5rem;">Настройки системы</h2>
+
+        <div class="card" style="margin-bottom: 1.5rem;">
+            <div class="card-header">
+                <h3 class="card-title">Информация о системе</h3>
+            </div>
+            <div style="display: grid; gap: 1rem;">
+                <div style="display: flex; justify-content: space-between;">
+                    <span>Версия MediaMTX Backend API</span>
+                    <strong>1.0.0</strong>
+                </div>
+                <div style="display: flex; justify-content: space-between;">
+                    <span>Статус MediaMTX Server</span>
+                    <span id="mediamtx-status">Проверка...</span>
+                </div>
+                <div style="display: flex; justify-content: space-between;">
+                    <span>Backend API</span>
+                    <code id="backend-url">-</code>
+                </div>
+                <div style="display: flex; justify-content: space-between;">
+                    <span>HLS Server</span>
+                    <code id="hls-url">-</code>
+                </div>
+                <div style="display: flex; justify-content: space-between;">
+                    <span>WebRTC Server</span>
+                    <code id="webrtc-url">-</code>
+                </div>
+            </div>
+        </div>
+
+        <div class="card" style="margin-bottom: 1.5rem;">
+            <div class="card-header">
+                <h3 class="card-title">Настройки записи</h3>
+            </div>
+            <div style="display: grid; gap: 1rem;">
+                <div style="display: flex; justify-content: space-between;">
+                    <span>Срок хранения записей</span>
+                    <strong>7 дней</strong>
+                </div>
+                <div style="display: flex; justify-content: space-between;">
+                    <span>Формат записи</span>
+                    <strong>FMP4 (Fragmented MP4)</strong>
+                </div>
+                <div style="display: flex; justify-content: space-between;">
+                    <span>Длительность сегмента</span>
+                    <strong>1 час</strong>
+                </div>
+                <div style="display: flex; justify-content: space-between;">
+                    <span>Автоматическая очистка</span>
+                    <strong>Включена (ежедневно в 02:00)</strong>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <h3 class="card-title">Настройки потоков</h3>
+            </div>
+            <div style="display: grid; gap: 1rem;">
+                <div style="display: flex; justify-content: space-between;">
+                    <span>RTSP порт</span>
+                    <strong>8554</strong>
+                </div>
+                <div style="display: flex; justify-content: space-between;">
+                    <span>HLS порт</span>
+                    <strong>8888</strong>
+                </div>
+                <div style="display: flex; justify-content: space-between;">
+                    <span>WebRTC порт</span>
+                    <strong>8889</strong>
+                </div>
+                <div style="display: flex; justify-content: space-between;">
+                    <span>Транспорт RTSP по умолчанию</span>
+                    <strong>TCP</strong>
+                </div>
+                <div style="display: flex; justify-content: space-between;">
+                    <span>Source On Demand</span>
+                    <strong>Включен (по умолчанию)</strong>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="../js/config.js"></script>
+    <script src="../js/api.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            // Update UI with config
+            document.getElementById('backend-url').textContent = API_CONFIG.baseURL;
+            document.getElementById('hls-url').textContent = API_CONFIG.mediamtx.hls;
+            document.getElementById('webrtc-url').textContent = API_CONFIG.mediamtx.webrtc;
+
+            // Check MediaMTX status
+            try {
+                const health = await api.getHealth();
+                const statusEl = document.getElementById('mediamtx-status');
+
+                if (health.services.mediamtx === 'ok') {
+                    statusEl.innerHTML = '<span style="color: var(--success-color)">✓ Работает</span>';
+                } else {
+                    statusEl.innerHTML = '<span style="color: var(--danger-color)">✗ Недоступен</span>';
+                }
+            } catch (error) {
+                document.getElementById('mediamtx-status').innerHTML = '<span style="color: var(--danger-color)">✗ Ошибка</span>';
+            }
+        });
+    </script>
+</body>
+</html>

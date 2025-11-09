@@ -1,0 +1,90 @@
+# MediaMTX Configuration for Video Wall System
+# Generated: 2025-11-09
+
+# Log configuration
+logLevel: debug
+logDestinations: [stdout, file]
+logFile: /logs/mediamtx.log
+
+# API configuration
+api: yes
+apiAddress: 0.0.0.0:9997
+
+# RTSP Server
+rtspAddress: :8554
+rtspEncryption: no
+rtspServerKey: server.key
+rtspServerCert: server.crt
+protocols: [udp, multicast, tcp]
+encryption: "no"
+rtspTransport: tcp
+rtpAddress: :8000
+rtcpAddress: :8001
+
+# HLS Server
+hls: yes
+hlsAddress: :8888
+hlsServerKey: server.key
+hlsServerCert: server.crt
+hlsAlwaysRemux: no
+hlsVariant: lowLatency
+hlsSegmentCount: 7
+hlsSegmentDuration: 1s
+hlsPartDuration: 200ms
+hlsSegmentMaxSize: 50M
+hlsAllowOrigin: "*"
+hlsTrustedProxies: []
+hlsDirectory: ""
+
+# WebRTC Server
+webrtc: yes
+webrtcAddress: :8889
+webrtcEncryption: no
+webrtcServerKey: server.key
+webrtcServerCert: server.crt
+webrtcAllowOrigin: "*"
+webrtcTrustedProxies: []
+webrtcLocalUDPAddress: :8189
+webrtcLocalTCPAddress: :8189
+webrtcIPsFromInterfaces: yes
+webrtcIPsFromInterfacesList: []
+webrtcAdditionalHosts: []
+webrtcICEServers2: []
+
+# SRT Server
+srt: yes
+srtAddress: :8890
+
+# Recording settings
+record: no
+recordPath: /recordings/%path/%Y-%m-%d_%H-%M-%S-%f
+recordFormat: fmp4
+recordPartDuration: 1h
+recordSegmentDuration: 1h
+recordDeleteAfter: 168h  # 7 days
+
+# Default path settings
+paths:
+  # This section will be populated dynamically by the backend API
+  # Example camera configuration:
+  # camera_1:
+  #   source: rtsp://admin:password@192.168.1.100:554/stream1
+  #   sourceProtocol: tcp
+  #   sourceOnDemand: yes
+  #   sourceOnDemandStartTimeout: 10s
+  #   sourceOnDemandCloseAfter: 10s
+  #   record: yes
+  #   recordPath: /recordings/camera_1/%Y-%m-%d_%H-%M-%S-%f
+  #   recordFormat: fmp4
+  #   recordPartDuration: 1h
+  #   recordSegmentDuration: 1h
+  #   recordDeleteAfter: 168h
+  #   runOnReady: echo "Camera camera_1 is ready"
+  #   runOnDemand: echo "Camera camera_1 stream requested"
+  #   runOnUnDemand: echo "Camera camera_1 stream stopped"
+
+  # Test stream (for development)
+  test:
+    source: publisher
+    sourceOnDemand: no
+    record: no

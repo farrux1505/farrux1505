@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Управление камерами - MediaMTX</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-brand">
+            <h1>MediaMTX Video Wall</h1>
+        </div>
+        <ul class="nav-menu">
+            <li><a href="../index.html">Видеостена</a></li>
+            <li><a href="cameras.html" class="active">Камеры</a></li>
+            <li><a href="recordings.html">Архив</a></li>
+            <li><a href="settings.html">Настройки</a></li>
+        </ul>
+        <div class="nav-status">
+            <span id="status-indicator" class="status-dot"></span>
+            <span id="status-text">Подключение...</span>
+        </div>
+    </nav>
+
+    <main class="container">
+        <div class="toolbar">
+            <div class="toolbar-left">
+                <h2>Управление камерами</h2>
+            </div>
+            <div class="toolbar-right">
+                <button id="add-camera-btn" class="btn btn-primary">
+                    <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+                        <path d="M8 4a.5.5 0 0 1 .5.5v3h3a.5.5 0 0 1 0 1h-3v3a.5.5 0 0 1-1 0v-3h-3a.5.5 0 0 1 0-1h3v-3A.5.5 0 0 1 8 4z"/>
+                    </svg>
+                    Добавить камеру
+                </button>
+            </div>
+        </div>
+
+        <div id="cameras-table-container">
+            <table class="table" id="cameras-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Название</th>
+                        <th>IP адрес</th>
+                        <th>Группа</th>
+                        <th>Запись</th>
+                        <th>Статус</th>
+                        <th>Действия</th>
+                    </tr>
+                </thead>
+                <tbody id="cameras-tbody">
+                    <tr>
+                        <td colspan="7" style="text-align: center; padding: 2rem;">
+                            <div class="spinner"></div>
+                            <p>Загрузка камер...</p>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </main>
+
+    <!-- Add Camera Modal -->
+    <div id="add-camera-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Добавить камеру</h3>
+                <button class="modal-close" onclick="closeAddCameraModal()">&times;</button>
+            </div>
+            <form id="add-camera-form">
+                <div class="form-group">
+                    <label class="form-label">ID камеры *</label>
+                    <input type="text" name="id" class="form-input" required placeholder="camera_1">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Название *</label>
+                    <input type="text" name="name" class="form-input" required placeholder="Главный вход">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">IP адрес *</label>
+                    <input type="text" name="ip" class="form-input" required placeholder="192.168.1.100">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">RTSP порт</label>
+                    <input type="number" name="port" class="form-input" value="554">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">RTSP путь</label>
+                    <input type="text" name="rtspPath" class="form-input" placeholder="/stream1">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Логин</label>
+                    <input type="text" name="username" class="form-input" placeholder="admin">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Пароль</label>
+                    <input type="password" name="password" class="form-input">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Группа</label>
+                    <input type="text" name="group" class="form-input" placeholder="default" value="default">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">
+                        <input type="checkbox" name="record" class="form-checkbox" checked>
+                        Включить запись
+                    </label>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">
+                        <input type="checkbox" name="sourceOnDemand" class="form-checkbox" checked>
+                        Source on Demand (экономия ресурсов)
+                    </label>
+                </div>
+                <div style="display: flex; gap: 1rem; justify-content: flex-end;">
+                    <button type="button" class="btn btn-secondary" onclick="closeAddCameraModal()">Отмена</button>
+                    <button type="submit" class="btn btn-primary">Добавить</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="../js/config.js"></script>
+    <script src="../js/api.js"></script>
+    <script src="../js/cameras.js"></script>
+</body>
+</html>

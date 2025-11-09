@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Архив записей - MediaMTX</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-brand">
+            <h1>MediaMTX Video Wall</h1>
+        </div>
+        <ul class="nav-menu">
+            <li><a href="../index.html">Видеостена</a></li>
+            <li><a href="cameras.html">Камеры</a></li>
+            <li><a href="recordings.html" class="active">Архив</a></li>
+            <li><a href="settings.html">Настройки</a></li>
+        </ul>
+        <div class="nav-status">
+            <span id="status-indicator" class="status-dot"></span>
+            <span id="status-text">Подключение...</span>
+        </div>
+    </nav>
+
+    <main class="container">
+        <div class="toolbar">
+            <div class="toolbar-left">
+                <h2>Архив записей</h2>
+            </div>
+            <div class="toolbar-right">
+                <select id="camera-filter" class="control-select">
+                    <option value="">Все камеры</option>
+                </select>
+                <button id="refresh-btn" class="btn btn-secondary">Обновить</button>
+            </div>
+        </div>
+
+        <div class="card" style="margin-bottom: 1.5rem;">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem;">
+                <div>
+                    <div style="font-size: 0.875rem; color: var(--text-secondary); margin-bottom: 0.25rem;">Всего записей</div>
+                    <div style="font-size: 1.5rem; font-weight: 600;" id="total-files">-</div>
+                </div>
+                <div>
+                    <div style="font-size: 0.875rem; color: var(--text-secondary); margin-bottom: 0.25rem;">Общий размер</div>
+                    <div style="font-size: 1.5rem; font-weight: 600;" id="total-size">-</div>
+                </div>
+                <div>
+                    <div style="font-size: 0.875rem; color: var(--text-secondary); margin-bottom: 0.25rem;">Срок хранения</div>
+                    <div style="font-size: 1.5rem; font-weight: 600;">7 дней</div>
+                </div>
+            </div>
+        </div>
+
+        <div id="recordings-container">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Камера</th>
+                        <th>Файл</th>
+                        <th>Размер</th>
+                        <th>Дата создания</th>
+                        <th>Действия</th>
+                    </tr>
+                </thead>
+                <tbody id="recordings-tbody">
+                    <tr>
+                        <td colspan="5" style="text-align: center; padding: 2rem;">
+                            <div class="spinner"></div>
+                            <p>Загрузка записей...</p>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </main>
+
+    <!-- Video Player Modal -->
+    <div id="video-player-modal" class="modal">
+        <div class="modal-content" style="max-width: 900px;">
+            <div class="modal-header">
+                <h3 id="player-title">Воспроизведение записи</h3>
+                <button class="modal-close" onclick="closeVideoPlayer()">&times;</button>
+            </div>
+            <div>
+                <video id="recording-player" controls style="width: 100%; border-radius: 0.5rem;">
+                    <source src="" type="video/mp4">
+                    Ваш браузер не поддерживает воспроизведение видео.
+                </video>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/config.js"></script>
+    <script src="../js/api.js"></script>
+    <script src="../js/recordings.js"></script>
+</body>
+</html>
